@@ -1,24 +1,20 @@
 [gd_scene format=3 uid="uid://ckxmqmn6i14ud"]
 
 [ext_resource type="Script" uid="uid://bq1po7p0uk07a" path="res://player.gd" id="1_e2o6t"]
-[ext_resource type="Texture2D" uid="uid://ci2m4qmlpqetg" path="res://Assets/charecter/Hooded Warrior in the Mist.png" id="2_feb5d"]
+[ext_resource type="Texture2D" uid="uid://7vj7d5onme4" path="res://Assets/charecter/dawadadaw3.png" id="2_e2o6t"]
+[ext_resource type="Texture2D" uid="uid://b0q5aomb7pcgm" path="res://Assets/ground/Sprite-0003.png" id="3_feb5d"]
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_fu7sn"]
 radius = 12.0
-height = 110.0
+height = 80.0
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_e2o6t"]
-size = Vector2(4000, 40)
+size = Vector2(4000, 41)
 
 [node name="Game" type="Node2D" unique_id=1238283581]
 
 [node name="player" type="CharacterBody2D" parent="." unique_id=2080929023]
 script = ExtResource("1_e2o6t")
-
-[node name="Sprite2D" type="Sprite2D" parent="player" unique_id=541482203]
-position = Vector2(0, -75)
-scale = Vector2(0.25, 0.25)
-texture = ExtResource("2_feb5d")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="player" unique_id=2057641817]
 position = Vector2(1, 0)
@@ -26,8 +22,82 @@ shape = SubResource("CapsuleShape2D_fu7sn")
 
 [node name="Camera2D" type="Camera2D" parent="player" unique_id=1498065789]
 
+[node name="Sprite2D" type="Sprite2D" parent="player" unique_id=1532019573]
+position = Vector2(-5.999999, 2.999999)
+scale = Vector2(1.171875, 1.1015625)
+texture = ExtResource("2_e2o6t")
+
 [node name="Ground" type="StaticBody2D" parent="." unique_id=1189254074]
-position = Vector2(0, 250)
+position = Vector2(-5.3427887, 255.6914)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Ground" unique_id=705533573]
+position = Vector2(0, -0.5)
 shape = SubResource("RectangleShape2D_e2o6t")
+
+[node name="ground 3pel" type="Node" parent="Ground" unique_id=361960422]
+
+[node name="Sprite2D6" type="Sprite2D" parent="Ground/ground 3pel" unique_id=1584918571]
+position = Vector2(-11.342789, 255.6914)
+scale = Vector2(1.265625, 1.21875)
+texture = ExtResource("3_feb5d")
+
+[node name="Sprite2D5" type="Sprite2D" parent="Ground/ground 3pel" unique_id=294487920]
+position = Vector2(-52.34279, 255.6914)
+scale = Vector2(1.2910764, 1.2307131)
+texture = ExtResource("3_feb5d")
+
+[node name="Sprite2D4" type="Sprite2D" parent="Ground/ground 3pel" unique_id=999120937]
+position = Vector2(-92.34277, 255.6914)
+scale = Vector2(1.2910764, 1.2307131)
+texture = ExtResource("3_feb5d")
+
+[node name="ground 3pel" type="Node" parent="Ground/ground 3pel" unique_id=1341218197]
+
+[node name="Sprite2D6" type="Sprite2D" parent="Ground/ground 3pel/ground 3pel" unique_id=218600084]
+position = Vector2(-133.34279, 255.6914)
+scale = Vector2(1.265625, 1.21875)
+texture = ExtResource("3_feb5d")
+
+[node name="Sprite2D5" type="Sprite2D" parent="Ground/ground 3pel/ground 3pel" unique_id=1813512036]
+position = Vector2(-174.34277, 255.6914)
+scale = Vector2(1.2910764, 1.2307131)
+texture = ExtResource("3_feb5d")
+
+[node name="Sprite2D4" type="Sprite2D" parent="Ground/ground 3pel/ground 3pel" unique_id=1012116704]
+position = Vector2(-214.34277, 255.6914)
+scale = Vector2(1.2910764, 1.2307131)
+texture = ExtResource("3_feb5d")
+
+[node name="ground 3pel2" type="Node" parent="Ground/ground 3pel" unique_id=1389034804]
+
+[node name="Sprite2D6" type="Sprite2D" parent="Ground/ground 3pel/ground 3pel2" unique_id=1150876941]
+position = Vector2(232.65721, 255.6914)
+scale = Vector2(1.265625, 1.21875)
+texture = ExtResource("3_feb5d")
+
+[node name="Sprite2D5" type="Sprite2D" parent="Ground/ground 3pel/ground 3pel2" unique_id=1412880500]
+position = Vector2(191.6572, 255.6914)
+scale = Vector2(1.2910764, 1.2307131)
+texture = ExtResource("3_feb5d")
+
+[node name="Sprite2D4" type="Sprite2D" parent="Ground/ground 3pel/ground 3pel2" unique_id=1882829430]
+position = Vector2(151.65721, 255.6914)
+scale = Vector2(1.2910764, 1.2307131)
+texture = ExtResource("3_feb5d")
+
+[node name="ground 3pel" type="Node" parent="Ground/ground 3pel/ground 3pel2" unique_id=2045790482]
+
+[node name="Sprite2D6" type="Sprite2D" parent="Ground/ground 3pel/ground 3pel2/ground 3pel" unique_id=568346093]
+position = Vector2(110.65721, 255.6914)
+scale = Vector2(1.265625, 1.21875)
+texture = ExtResource("3_feb5d")
+
+[node name="Sprite2D5" type="Sprite2D" parent="Ground/ground 3pel/ground 3pel2/ground 3pel" unique_id=1674124130]
+position = Vector2(69.65721, 255.6914)
+scale = Vector2(1.2910764, 1.2307131)
+texture = ExtResource("3_feb5d")
+
+[node name="Sprite2D4" type="Sprite2D" parent="Ground/ground 3pel/ground 3pel2/ground 3pel" unique_id=1362732274]
+position = Vector2(29.657211, 255.6914)
+scale = Vector2(1.2910764, 1.2307131)
+texture = ExtResource("3_feb5d")
