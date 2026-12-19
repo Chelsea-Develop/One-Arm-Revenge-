@@ -1,9 +1,9 @@
 [gd_scene format=3 uid="uid://dv77wkjuehnt5"]
 
-[ext_resource type="Texture2D" uid="uid://crjsyoahu6p3f" path="res://Assets/Background/IsWaNRaOEOpNJ4FqhzwWzoLMiQG4pMExvJfxid61C0tVnxKEpl0ab5bE24UhcqX2WczbeA-82YVP9y6-jzOQ736GepSHw2bIkVmA0vQZDmFb7hrR8fbgDcS1XX--8kIu4IixlEd-5rOXF7ySYFztiAObfh_ajy8qrEIhq6cM547lc8I0J7uTJEBWAO2hONSk.jpg" id="1_06t4h"]
-[ext_resource type="Script" uid="uid://dgiwvyjntltmh" path="res://main_menu.gd" id="1_jix8l"]
-[ext_resource type="AudioStream" uid="uid://05c2877e5akc" path="res://Audio/2026_12_18_22_43_37.mp3" id="2_7vrkn"]
-[ext_resource type="FontFile" uid="uid://dr88tsq1h132o" path="res://font/raster-forge-font/RasterForgeRegular-JpBgm.ttf" id="2_fu7sn"]
+[ext_resource type="Script" uid="uid://dgiwvyjntltmh" path="res://Assets/scripts/main_menu.gd" id="1_2rq5y"]
+[ext_resource type="Texture2D" uid="uid://crjsyoahu6p3f" path="res://Assets/Background/IsWaNRaOEOpNJ4FqhzwWzoLMiQG4pMExvJfxid61C0tVnxKEpl0ab5bE24UhcqX2WczbeA-82YVP9y6-jzOQ736GepSHw2bIkVmA0vQZDmFb7hrR8fbgDcS1XX--8kIu4IixlEd-5rOXF7ySYFztiAObfh_ajy8qrEIhq6cM547lc8I0J7uTJEBWAO2hONSk.jpg" id="2_f2ge2"]
+[ext_resource type="FontFile" uid="uid://dr88tsq1h132o" path="res://font/raster-forge-font/RasterForgeRegular-JpBgm.ttf" id="3_oq4u2"]
+[ext_resource type="AudioStream" uid="uid://05c2877e5akc" path="res://Audio/2026_12_18_22_43_37.mp3" id="4_28anp"]
 
 [sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_jix8l"]
 particle_flag_disable_z = true
@@ -39,7 +39,7 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-script = ExtResource("1_jix8l")
+script = ExtResource("1_2rq5y")
 
 [node name="TextureRect" type="TextureRect" parent="." unique_id=1639542896]
 layout_mode = 1
@@ -48,7 +48,7 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-texture = ExtResource("1_06t4h")
+texture = ExtResource("2_f2ge2")
 expand_mode = 1
 
 [node name="AshParticles" type="GPUParticles2D" parent="." unique_id=1859116059]
@@ -75,7 +75,7 @@ custom_minimum_size = Vector2(1000, 300)
 layout_mode = 2
 size_flags_horizontal = 4
 theme_override_colors/font_color = Color(0.7578125, 0.09325554, 0.07063673, 1)
-theme_override_fonts/font = ExtResource("2_fu7sn")
+theme_override_fonts/font = ExtResource("3_oq4u2")
 theme_override_font_sizes/font_size = 57
 text = "ONE ARM REVENGE"
 horizontal_alignment = 1
@@ -89,7 +89,7 @@ theme_override_styles/hover = SubResource("StyleBoxFlat_06t4h")
 text = "Start Game"
 
 [node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=1353532112]
-stream = ExtResource("2_7vrkn")
+stream = ExtResource("4_28anp")
 autoplay = true
 parameters/looping = true
 
