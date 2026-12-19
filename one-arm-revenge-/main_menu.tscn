@@ -1,0 +1,96 @@
+[gd_scene format=3 uid="uid://dv77wkjuehnt5"]
+
+[ext_resource type="Texture2D" uid="uid://crjsyoahu6p3f" path="res://Assets/Background/IsWaNRaOEOpNJ4FqhzwWzoLMiQG4pMExvJfxid61C0tVnxKEpl0ab5bE24UhcqX2WczbeA-82YVP9y6-jzOQ736GepSHw2bIkVmA0vQZDmFb7hrR8fbgDcS1XX--8kIu4IixlEd-5rOXF7ySYFztiAObfh_ajy8qrEIhq6cM547lc8I0J7uTJEBWAO2hONSk.jpg" id="1_06t4h"]
+[ext_resource type="Script" uid="uid://dgiwvyjntltmh" path="res://main_menu.gd" id="1_jix8l"]
+[ext_resource type="AudioStream" uid="uid://05c2877e5akc" path="res://Audio/2026_12_18_22_43_37.mp3" id="2_7vrkn"]
+[ext_resource type="FontFile" uid="uid://dr88tsq1h132o" path="res://font/raster-forge-font/RasterForgeRegular-JpBgm.ttf" id="2_fu7sn"]
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_jix8l"]
+particle_flag_disable_z = true
+emission_shape = 3
+emission_box_extents = Vector3(500, 280, 0)
+direction = Vector3(0, -1, 0)
+spread = 180.0
+initial_velocity_max = 4.0
+gravity = Vector3(0, -1, 0)
+scale_min = 0.7
+scale_max = 1.5
+color = Color(1, 0.7520945, 0.24073917, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_2guor"]
+bg_color = Color(0.32421875, 0.04015443, 0.07898769, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_06t4h"]
+bg_color = Color(0.5078125, 0.22568859, 0.24085061, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.8, 0.32582328, 0.1318636, 1)
+corner_radius_top_left = 4
+corner_radius_top_right = 4
+corner_radius_bottom_right = 4
+corner_radius_bottom_left = 4
+
+[node name="MainMenu" type="Control" unique_id=439237795]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_jix8l")
+
+[node name="TextureRect" type="TextureRect" parent="." unique_id=1639542896]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("1_06t4h")
+expand_mode = 1
+
+[node name="AshParticles" type="GPUParticles2D" parent="." unique_id=1859116059]
+position = Vector2(588, 313)
+amount = 100
+lifetime = 8.0
+explosiveness = 0.5
+visibility_rect = Rect2(-960, -540, 1920, 1080)
+process_material = SubResource("ParticleProcessMaterial_jix8l")
+
+[node name="CenterContainer" type="CenterContainer" parent="." unique_id=439020154]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="CenterContainer" unique_id=802761623]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="CenterContainer/VBoxContainer" unique_id=545336523]
+custom_minimum_size = Vector2(1000, 300)
+layout_mode = 2
+size_flags_horizontal = 4
+theme_override_colors/font_color = Color(0.7578125, 0.09325554, 0.07063673, 1)
+theme_override_fonts/font = ExtResource("2_fu7sn")
+theme_override_font_sizes/font_size = 57
+text = "ONE ARM REVENGE"
+horizontal_alignment = 1
+
+[node name="Button" type="Button" parent="CenterContainer/VBoxContainer" unique_id=1207663248]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.8745098, 0.38179913, 0.3687492, 1)
+theme_override_font_sizes/font_size = 22
+theme_override_styles/normal = SubResource("StyleBoxFlat_2guor")
+theme_override_styles/hover = SubResource("StyleBoxFlat_06t4h")
+text = "Start Game"
+
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=1353532112]
+stream = ExtResource("2_7vrkn")
+autoplay = true
+parameters/looping = true
+
+[connection signal="pressed" from="CenterContainer/VBoxContainer/Button" to="." method="_on_button_pressed"]
