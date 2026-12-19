@@ -1,0 +1,33 @@
+[gd_scene format=3 uid="uid://cwvpnhl1c28nt"]
+
+[ext_resource type="Script" uid="uid://bq1po7p0uk07a" path="res://player.gd" id="1_e2o6t"]
+[ext_resource type="Texture2D" uid="uid://ci2m4qmlpqetg" path="res://Assets/charecter/Hooded Warrior in the Mist.png" id="2_feb5d"]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_fu7sn"]
+radius = 12.0
+height = 110.0
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_e2o6t"]
+size = Vector2(4000, 40)
+
+[node name="Game" type="Node2D" unique_id=1238283581]
+
+[node name="player" type="CharacterBody2D" parent="." unique_id=2080929023]
+script = ExtResource("1_e2o6t")
+
+[node name="Sprite2D" type="Sprite2D" parent="player" unique_id=541482203]
+position = Vector2(0, -75)
+scale = Vector2(0.25, 0.25)
+texture = ExtResource("2_feb5d")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="player" unique_id=2057641817]
+position = Vector2(1, 0)
+shape = SubResource("CapsuleShape2D_fu7sn")
+
+[node name="Camera2D" type="Camera2D" parent="player" unique_id=1498065789]
+
+[node name="Ground" type="StaticBody2D" parent="." unique_id=1189254074]
+position = Vector2(0, 250)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Ground" unique_id=705533573]
+shape = SubResource("RectangleShape2D_e2o6t")
