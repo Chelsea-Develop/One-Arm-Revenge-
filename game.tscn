@@ -63,7 +63,7 @@ animations = [{
 size = Vector2(45, 55)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_e2o6t"]
-size = Vector2(4000, 35.691406)
+size = Vector2(4000, 32)
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_wcprg"]
 texture = ExtResource("3_feb5d")
@@ -74,6 +74,12 @@ texture = ExtResource("3_feb5d")
 
 [sub_resource type="TileSet" id="TileSet_d0bmg"]
 sources/0 = SubResource("TileSetAtlasSource_wcprg")
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_hve3p"]
+size = Vector2(177, 63)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_mfdv2"]
+size = Vector2(25, 537.5)
 
 [node name="Game" type="Node2D" unique_id=1238283581]
 
@@ -107,7 +113,7 @@ shape = SubResource("RectangleShape2D_eow3j")
 position = Vector2(-5.3427887, 255.6914)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Ground" unique_id=705533573]
-position = Vector2(0, 2.1542969)
+position = Vector2(0, 2.3085938)
 shape = SubResource("RectangleShape2D_e2o6t")
 
 [node name="ground 3pel" type="Node" parent="Ground" unique_id=361960422]
@@ -125,3 +131,15 @@ tile_set = SubResource("TileSet_d0bmg")
 z_index = -10
 position = Vector2(0, 150)
 texture = ExtResource("7_eow3j")
+
+[node name="StaticBody2D" type="StaticBody2D" parent="." unique_id=70211284]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D" unique_id=1980618667]
+position = Vector2(696.5, 208.5)
+shape = SubResource("RectangleShape2D_hve3p")
+
+[node name="StaticBody2D2" type="StaticBody2D" parent="." unique_id=977747682]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D2" unique_id=619317706]
+position = Vector2(-893.5, -26.25)
+shape = SubResource("RectangleShape2D_mfdv2")
