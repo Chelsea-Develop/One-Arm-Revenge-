@@ -1,0 +1,6 @@
+# Godot: never merge scenes line by line (keeps files valid)
+* text=auto eol=lf
+*.tscn merge=binary
+*.tres merge=binary
+*.scn binary
+*.res binary
