@@ -1,4 +1,4 @@
-[gd_scene format=3 uid="uid://dv77wkjuehnt5"]
+[gd_scene format=3 uid="uid://74e4lcfhly73"]
 
 [ext_resource type="Texture2D" uid="uid://crjsyoahu6p3f" path="res://Assets/Background/IsWaNRaOEOpNJ4FqhzwWzoLMiQG4pMExvJfxid61C0tVnxKEpl0ab5bE24UhcqX2WczbeA-82YVP9y6-jzOQ736GepSHw2bIkVmA0vQZDmFb7hrR8fbgDcS1XX--8kIu4IixlEd-5rOXF7ySYFztiAObfh_ajy8qrEIhq6cM547lc8I0J7uTJEBWAO2hONSk.jpg" id="1_06t4h"]
 [ext_resource type="Script" uid="uid://dgiwvyjntltmh" path="res://main_menu.gd" id="1_jix8l"]
