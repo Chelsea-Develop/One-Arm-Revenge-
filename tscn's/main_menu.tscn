@@ -5,18 +5,6 @@
 [ext_resource type="FontFile" uid="uid://dr88tsq1h132o" path="res://font/raster-forge-font/RasterForgeRegular-JpBgm.ttf" id="3_oq4u2"]
 [ext_resource type="AudioStream" uid="uid://05c2877e5akc" path="res://Audio/2026_12_18_22_43_37.mp3" id="4_28anp"]
 
-[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_jix8l"]
-particle_flag_disable_z = true
-emission_shape = 3
-emission_box_extents = Vector3(500, 280, 0)
-direction = Vector3(0, -1, 0)
-spread = 180.0
-initial_velocity_max = 4.0
-gravity = Vector3(0, -1, 0)
-scale_min = 0.7
-scale_max = 1.5
-color = Color(1, 0.7520945, 0.24073917, 1)
-
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_2guor"]
 bg_color = Color(0.32421875, 0.04015443, 0.07898769, 1)
 
@@ -32,6 +20,25 @@ corner_radius_top_right = 4
 corner_radius_bottom_right = 4
 corner_radius_bottom_left = 4
 
+[sub_resource type="Curve" id="Curve_l4meq"]
+_data = [Vector2(1, 1), 0.0, 0.0, 0, 0]
+point_count = 1
+
+[sub_resource type="CurveTexture" id="CurveTexture_4oont"]
+curve = SubResource("Curve_l4meq")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_jix8l"]
+particle_flag_disable_z = true
+emission_shape = 3
+emission_box_extents = Vector3(500, 280, 0)
+direction = Vector3(0, -1, 0)
+spread = 180.0
+initial_velocity_max = 4.0
+gravity = Vector3(0, -1, 0)
+scale_max = 1.5
+color = Color(1, 0.45490196, 0.105882354, 0.83137256)
+emission_curve = SubResource("CurveTexture_4oont")
+
 [node name="MainMenu" type="Control" unique_id=439237795]
 layout_mode = 3
 anchors_preset = 15
@@ -40,6 +47,30 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_2rq5y")
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=2061948384]
+
+[node name="Button" type="Button" parent="CanvasLayer" unique_id=1207663248]
+offset_left = 335.0
+offset_top = 412.0
+offset_right = 798.0
+offset_bottom = 453.0
+theme_override_colors/font_color = Color(0.8745098, 0.38179913, 0.3687492, 1)
+theme_override_font_sizes/font_size = 22
+theme_override_styles/normal = SubResource("StyleBoxFlat_2guor")
+theme_override_styles/hover = SubResource("StyleBoxFlat_06t4h")
+text = "Start Game"
+
+[node name="Quit" type="Button" parent="CanvasLayer" unique_id=1517181317]
+offset_left = 388.0
+offset_top = 546.0
+offset_right = 764.0
+offset_bottom = 596.0
+theme_override_colors/font_color = Color(0.8745098, 0.38179913, 0.3687492, 1)
+theme_override_font_sizes/font_size = 22
+theme_override_styles/normal = SubResource("StyleBoxFlat_2guor")
+theme_override_styles/hover = SubResource("StyleBoxFlat_06t4h")
+text = "Quit"
 
 [node name="TextureRect" type="TextureRect" parent="." unique_id=1639542896]
 layout_mode = 1
@@ -54,9 +85,12 @@ expand_mode = 1
 [node name="AshParticles" type="GPUParticles2D" parent="." unique_id=1859116059]
 position = Vector2(588, 313)
 amount = 100
-lifetime = 8.0
+lifetime = 15.0
+speed_scale = 1.2
 explosiveness = 0.5
 visibility_rect = Rect2(-960, -540, 1920, 1080)
+trail_enabled = true
+trail_lifetime = 0.4
 process_material = SubResource("ParticleProcessMaterial_jix8l")
 
 [node name="CenterContainer" type="CenterContainer" parent="." unique_id=439020154]
@@ -80,17 +114,9 @@ theme_override_font_sizes/font_size = 57
 text = "ONE ARM REVENGE"
 horizontal_alignment = 1
 
-[node name="Button" type="Button" parent="CenterContainer/VBoxContainer" unique_id=1207663248]
-layout_mode = 2
-theme_override_colors/font_color = Color(0.8745098, 0.38179913, 0.3687492, 1)
-theme_override_font_sizes/font_size = 22
-theme_override_styles/normal = SubResource("StyleBoxFlat_2guor")
-theme_override_styles/hover = SubResource("StyleBoxFlat_06t4h")
-text = "Start Game"
-
 [node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=1353532112]
 stream = ExtResource("4_28anp")
 autoplay = true
 parameters/looping = true
 
-[connection signal="pressed" from="CenterContainer/VBoxContainer/Button" to="." method="_on_button_pressed"]
+[connection signal="pressed" from="CanvasLayer/Button" to="." method="_on_button_pressed"]
