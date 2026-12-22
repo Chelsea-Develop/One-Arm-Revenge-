@@ -62,10 +62,10 @@ theme_override_styles/hover = SubResource("StyleBoxFlat_06t4h")
 text = "Start Game"
 
 [node name="Quit" type="Button" parent="CanvasLayer" unique_id=1517181317]
-offset_left = 388.0
-offset_top = 546.0
-offset_right = 764.0
-offset_bottom = 596.0
+offset_left = 371.0
+offset_top = 544.0
+offset_right = 747.0
+offset_bottom = 594.0
 theme_override_colors/font_color = Color(0.8745098, 0.38179913, 0.3687492, 1)
 theme_override_font_sizes/font_size = 22
 theme_override_styles/normal = SubResource("StyleBoxFlat_2guor")
